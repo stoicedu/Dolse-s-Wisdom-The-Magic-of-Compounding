@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolse's Wisdom: The Magic of Compounding</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #daa520;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .story-section {
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .character-intro {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #daa520;
+        }
+        
+        .character {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .character-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .calendar-container {
+            background: #fff;
+            border: 2px solid #8B4513;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 500px;
+            overflow: hidden;
+        }
+        
+        .calendar-header {
+            background: #8B4513;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1px;
+            background: #ddd;
+        }
+        
+        .calendar-day {
+            background: white;
+            padding: 8px;
+            text-align: center;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .calendar-day.past {
+            background: #e8f5e8;
+        }
+        
+        .calendar-day.current {
+            background: #FFD700;
+            font-weight: bold;
+        }
+        
+        .day-number {
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .rice-count {
+            font-size: 10px;
+            color: #8B4513;
+            margin-top: 5px;
+        }
+        
+        .controls {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+        }
+        
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background: #45a049;
+        }
+        
+        .stats {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .day-counter {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4CAF50;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .rice-mountain {
+            height: 60px;
+            background: #FFFACD;
+            border-radius: 10px;
+            margin: 15px auto;
+            position: relative;
+            max-width: 300px;
+        }
+        
+        .rice-amount {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #8B4513;
+            font-weight: bold;
+            font-size: 12px;
+            background: rgba(255,255,255,0.8);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        
+        .magistrate-reaction {
+            background: #ffe6e6;
+            border-left: 5px solid #ff4444;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+        }
+        
+        .dolse-wisdom {
+            background: #e6f3e6;
+            border-left: 5px solid #44aa44;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+        }
+        
+        .day-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .day-btn {
+            background: #f0f8ff;
+            border: 1px solid #4CAF50;
+            color: #4CAF50;
+            padding: 6px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .day-btn:hover {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        @media (max-width: 600px) {
+            .character-intro {
+                flex-direction: column;
+            }
+            .container {
+                margin: 5px;
+            }
+            .day-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Dolse's Ancient Wisdom</h1>
+            <p>A Korean Tale of the Magic of Compounding</p>
+        </div>
+        
+        <div class="story-section">
+            <div id="story-text">
+                <p><strong>The Tale of Doubling Rice</strong></p>
+                <p>A fascinating Korean folk tale tells the story of a clever boy named Dolse and a wicked magistrate. This ancient story beautifully demonstrates the incredible power of exponential growth!</p>
+                
+                <div class="character-intro">
+                    <div class="character">
+                        <div class="character-icon">👦</div>
+                        <h4>Dolse</h4>
+                        <p>A wise little boy who understood the magic of doubling</p>
+                    </div>
+                    <div class="character">
+                        <div class="character-icon">👨‍⚖️</div>
+                        <h4>Wicked Magistrate</h4>
+                        <p>Corrupt official who thought rice payment was nothing</p>
+                    </div>
+                </div>
+                
+                <p><em>This amazing story demonstrates how Dolse's simple request became the magistrate's downfall...</em></p>
+                <p><strong>Click "Begin Dolse's Tale" to start the month-long journey!</strong></p>
+            </div>
+            
+            <div class="day-counter" id="day-counter">The Story Begins...</div>
+            
+            <div class="calendar-container" id="calendar-container" style="display: none;">
+                <div class="calendar-header">Dolse's Month of Work - Rice Payment Calendar</div>
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- 30 days will be generated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="stats" id="stats" style="display: none;">
+                <h3>The Growing Debt</h3>
+                <p><strong>Day:</strong> <span id="current-day">0</span> of 30</p>
+                <p><strong>Rice Grains Today:</strong> <span id="rice-today">0</span></p>
+                <p><strong>Total Rice Debt:</strong> <span id="total-rice">0</span></p>
+                <p><strong>Weight Today:</strong> <span id="weight-today">0</span></p>
+                <p><strong>Total Weight:</strong> <span id="total-weight">0</span></p>
+                <div class="rice-mountain" id="rice-mountain">
+                    <div class="rice-amount" id="rice-amount">0 grains</div>
+                </div>
+            </div>
+            
+            <div class="controls" id="controls">
+                <button class="btn" id="start-btn" onclick="startStory()">Begin Dolse's Tale</button>
+                <div id="day-controls" style="display: none;">
+                    <div class="day-buttons">
+                        <button class="day-btn" onclick="advanceDays(1)">+1 Day</button>
+                        <button class="day-btn" onclick="advanceDays(5)">+5 Days</button>
+                        <button class="day-btn" onclick="advanceDays(10)">+10 Days</button>
+                        <button class="day-btn" onclick="jumpToDay(30)">Skip to End</button>
+                    </div>
+                    <button class="btn" id="auto-btn" onclick="toggleAuto()">Auto Play</button>
+                    <button class="btn" id="reset-btn" onclick="resetStory()">Reset Story</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDay = 0;
+        let autoPlay = false;
+        let autoInterval;
+        const totalDays = 30;
+        
+        // Initialize calendar
+        function initCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+            for (let i = 1; i <= totalDays; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day';
+                day.id = `day-${i}`;
+                day.innerHTML = `
+                    <div class="day-number">${i}</div>
+                    <div class="rice-count" id="rice-count-${i}"></div>
+                `;
+                grid.appendChild(day);
+            }
+        }
+        
+        function startStory() {
+            document.getElementById('start-btn').style.display = 'none';
+            document.getElementById('day-controls').style.display = 'block';
+            document.getElementById('stats').style.display = 'block';
+            document.getElementById('calendar-container').style.display = 'block';
+            
+            document.getElementById('story-text').innerHTML = `
+                <div class="character-intro">
+                    <div class="character">
+                        <div class="character-icon">👦</div>
+                        <h4>Dolse</h4>
+                        <p>A wise little boy who understood the magic of doubling</p>
+                    </div>
+                    <div class="character">
+                        <div class="character-icon">👨‍⚖️</div>
+                        <h4>Wicked Magistrate</h4>
+                        <p>Corrupt official who thought rice payment was nothing</p>
+                    </div>
+                </div>
+                
+                <p><strong>The Agreement</strong></p>
+                <p>Dolse approached the wicked magistrate: <em>"Your honor, I will work for you for one month. Instead of money, could you please give me rice?"</em></p>
+                <p>The magistrate laughed: <em>"Rice? How much do you want?"</em></p>
+                <div class="dolse-wisdom">
+                    <strong>Dolse's Request:</strong> "Just <strong>one grain on the first day</strong>, and then <strong>double the amount from the previous day</strong> for each following day."
+                </div>
+                <div class="magistrate-reaction">
+                    <strong>Magistrate's Response:</strong> "Well, that's nothing! I agree. Rice as payment after you complete the work in a month."
+                </div>
+                <p>Dolse worked diligently for 30 days. Now let's see what the magistrate owes him...</p>
+            `;
+            
+            initCalendar();
+            currentDay = 0;
+            advanceDays(1);
+        }
+        
+        function advanceDays(days) {
+            if (currentDay >= totalDays) return;
+            
+            const targetDay = Math.min(currentDay + days, totalDays);
+            
+            // Stop auto play if it's running
+            if (autoPlay) toggleAuto();
+            
+            // Advance day by day, but only update UI at the end
+            for (let i = currentDay + 1; i <= targetDay; i++) {
+                currentDay = i;
+                const riceToday = Math.pow(2, currentDay - 1);
+                const totalRice = Math.pow(2, currentDay) - 1;
+                
+                // Update calendar
+                document.querySelectorAll('.calendar-day').forEach(day => {
+                    day.classList.remove('current');
+                    if (parseInt(day.id.split('-')[1]) <= currentDay) {
+                        day.classList.add('past');
+                    }
+                });
+                
+                // Add rice count to current day
+                document.getElementById(`rice-count-${currentDay}`).textContent = formatNumber(riceToday);
+                
+                // Check if we need to add story updates
+                if (i === 1 || i === 5 || i === 10 || i === 15 || i === 20 || i === 25 || i === 30) {
+                    updateStoryProgress(i, riceToday, totalRice, totalRice * 0.02);
+                }
+            }
+            
+            // Highlight the current day
+            const currentDayElement = document.getElementById(`day-${currentDay}`);
+            currentDayElement.classList.add('current');
+            
+            // Update stats with final day's values
+            const finalRiceToday = Math.pow(2, currentDay - 1);
+            const finalTotalRice = Math.pow(2, currentDay) - 1;
+            document.getElementById('day-counter').textContent = `Day ${currentDay}: ${formatNumber(finalRiceToday)} grains of rice`;
+            document.getElementById('current-day').textContent = currentDay;
+            document.getElementById('rice-today').textContent = formatNumber(finalRiceToday);
+            document.getElementById('total-rice').textContent = formatNumber(finalTotalRice);
+            
+            // Calculate weights
+            const weightTodayGrams = finalRiceToday * 0.02;
+            const totalWeightGrams = finalTotalRice * 0.02;
+            document.getElementById('weight-today').textContent = formatWeight(weightTodayGrams);
+            document.getElementById('total-weight').textContent = formatWeight(totalWeightGrams);
+            
+            // Update rice mountain visual
+            const riceMountain = document.getElementById('rice-mountain');
+            const heightPercent = Math.min(100, (currentDay / totalDays) * 100);
+            riceMountain.style.height = `${Math.max(30, heightPercent)}px`;
+            document.getElementById('rice-amount').textContent = formatNumber(finalRiceToday) + ' grains';
+        }
+        
+        function jumpToDay(day) {
+            if (currentDay >= totalDays) return;
+            advanceDays(day - currentDay);
+        }
+        
+        function updateStoryProgress(day, riceToday, totalRice, totalWeightKg) {
+            let storyUpdate = '';
+            
+            if (day === 1) {
+                storyUpdate = `<div class="dolse-wisdom"><strong>Day 1:</strong> Dolse starts with just 1 grain. The magistrate smirks, thinking this boy is foolish.</div>`;
+            } else if (day === 5) {
+                storyUpdate = `<div class="magistrate-reaction"><strong>Day 5:</strong> "Only ${formatNumber(riceToday)} grains? This boy is even more foolish than I thought!" laughs the magistrate.</div>`;
+            } else if (day === 10) {
+                storyUpdate = `<div class="magistrate-reaction"><strong>Day 10:</strong> The magistrate notices ${formatNumber(riceToday)} grains. "Still very little... maybe ${formatWeight(riceToday * 0.02)} of rice."</div>`;
+            } else if (day === 15) {
+                storyUpdate = `<div class="magistrate-reaction"><strong>Day 15:</strong> "Wait... ${formatNumber(riceToday)} grains today? That's ${formatWeight(riceToday * 0.02)}!" The magistrate starts to worry.</div>`;
+            } else if (day === 20) {
+                storyUpdate = `<div class="magistrate-reaction"><strong>Day 20:</strong> "This is impossible! ${formatNumber(riceToday)} grains weighing ${formatWeight(riceToday * 0.02)}! I've been tricked!"</div>`;
+            } else if (day === 25) {
+                storyUpdate = `<div class="magistrate-reaction"><strong>Day 25:</strong> The magistrate is panicking! "Today alone I owe ${formatWeight(riceToday * 0.02)} of rice! My entire granary isn't enough!"</div>`;
+            } else if (day === 30) {
+                storyUpdate = `
+                    <div class="dolse-wisdom">
+                        <strong>Day 30 - The Final Calculation:</strong><br>
+                        "Your honor," said Dolse calmly, "according to our agreement, today you owe me <strong>${formatNumber(riceToday)} grains</strong> of rice.<br>
+                        That weighs <strong>${formatWeight(totalWeightKg)}</strong> - more than <strong>10 tons</strong>!<br>
+                        This, dear magistrate, is the magic of compounding growth."
+                    </div>
+                    <div class="magistrate-reaction">
+                        <strong>The Magistrate's Downfall:</strong> The wicked magistrate realized he had been outsmarted by a wise little boy who understood the power of exponential growth. He could never pay such a debt!
+                    </div>
+                    <p><strong>The Lesson:</strong> <em>And that's how Dolse taught everyone about the incredible power of compounding - whether it's rice, money, or knowledge, small consistent growth can lead to amazing results!</em></p>
+                `;
+            }
+            
+            if (storyUpdate) {
+                const storyDiv = document.getElementById('story-text');
+                storyDiv.innerHTML += storyUpdate;
+                storyDiv.scrollTop = storyDiv.scrollHeight;
+            }
+        }
+        
+        function toggleAuto() {
+            autoPlay = !autoPlay;
+            const btn = document.getElementById('auto-btn');
+            
+            if (autoPlay) {
+                btn.textContent = 'Pause';
+                autoInterval = setInterval(() => {
+                    if (currentDay < totalDays) {
+                        advanceDays(1);
+                    } else {
+                        toggleAuto();
+                    }
+                }, 1500);
+            } else {
+                btn.textContent = 'Auto Play';
+                clearInterval(autoInterval);
+            }
+        }
+        
+        function resetStory() {
+            currentDay = 0;
+            autoPlay = false;
+            clearInterval(autoInterval);
+            
+            document.getElementById('start-btn').style.display = 'inline-block';
+            document.getElementById('day-controls').style.display = 'none';
+            document.getElementById('auto-btn').textContent = 'Auto Play';
+            document.getElementById('stats').style.display = 'none';
+            document.getElementById('calendar-container').style.display = 'none';
+            
+            document.getElementById('story-text').innerHTML = `
+                <p><strong>The Tale of Doubling Rice</strong></p>
+                <p>A fascinating Korean folk tale tells the story of a clever boy named Dolse and a wicked magistrate. This ancient story beautifully demonstrates the incredible power of exponential growth!</p>
+                
+                <div class="character-intro">
+                    <div class="character">
+                        <div class="character-icon">👦</div>
+                        <h4>Dolse</h4>
+                        <p>A wise little boy who understood the magic of doubling</p>
+                    </div>
+                    <div class="character">
+                        <div class="character-icon">👨‍⚖️</div>
+                        <h4>Wicked Magistrate</h4>
+                        <p>Corrupt official who thought rice payment was nothing</p>
+                    </div>
+                </div>
+                
+                <p><em>This amazing story demonstrates how Dolse's simple request became the magistrate's downfall...</em></p>
+                <p><strong>Click "Begin Dolse's Tale" to start the month-long journey!</strong></p>
+            `;
+            
+            document.getElementById('day-counter').textContent = 'The Story Begins...';
+        }
+        
+        function formatNumber(num) {
+            if (num < 1000) return num.toLocaleString();
+            if (num < 1000000) return (num / 1000).toFixed(1) + 'K';
+            if (num < 1000000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num < 1000000000000) return (num / 1000000000).toFixed(1) + 'B';
+            return (num / 1000000000000).toFixed(1) + 'T';
+        }
+        
+        function formatWeight(grams) {
+            if (grams < 1000) return grams.toFixed(2) + 'g';
+            if (grams < 1000000) return (grams / 1000).toFixed(2) + 'kg';
+            return (grams / 1000000).toFixed(2) + ' tons';
+        }
+        
+        // Initialize on page load
+        initCalendar();
+    </script>
+</body>
+</html>
+
